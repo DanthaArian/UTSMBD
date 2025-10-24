@@ -1,0 +1,29 @@
+services:
+  postgres_dandan:
+    image: postgres:15
+    container_name: postgres_dandan
+    env_file:
+      - .env
+    ports:
+      - "22106:5432"  
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    networks:
+      - dbnet
+
+  pgadmin_dandan:
+    image: dpage/pgadmin4
+    container_name: pgadmin_dandan
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ifunggul.ac.id
+      PGADMIN_DEFAULT_PASSWORD: ifunggul
+    ports:
+      - "44106:80"
+    depends_on:
+      - postgres_dandan
+    networks:
+      - dbnet
+
+networks:
+  dbnet:
+    driver: bridge
